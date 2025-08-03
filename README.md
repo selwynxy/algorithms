@@ -1,51 +1,135 @@
-## _Algorithms_ by [Jeff Erickson](http://jeffe.cs.illinois.edu)
+# 颈肩腰腿痛居家康复训练APP
 
-### **1st paperback edition** — June 13, 2019 — Now available from [Amazon](https://www.amazon.com/dp/1792644833)
+## 项目概述
 
-This is a bug-reporting site for my _Algorithms_ textbook and other related course materials.  Thanks for visiting!
+这是一个专为颈肩、腰腿痛患者设计的居家康复训练应用程序。用户可以输入症状、体征、影像学信息和诊断结果，系统会自动查询国内外指南、专家共识或康复网站资料，并返回个性化的运动处方和训练方案。
 
-**Thanks to everyone who reported bugs in the 0th and &frac12;th editions!**
+## 功能模块设计
 
-**To report an error, please [post an issue](https://github.com/jeffgerickson/algorithms/issues).**  
-* Before submitting, please check that your error hasn't already been fixed in the most recent revision.
-* For an error in the book, please include the chapter, section, and page numbers.
-* For an error in the non-book lecture notes, please include the title and *the complete URL* of the note in question.  (There are _lots_ of old revisions floating around the web, with inconsistent titling and numbering, so just the title or the file name may not be enough.)
-* For an error in **this** semester's homework, labs, exams, or solutions, please post on the course's Piazza site for extra credit, **not** here.
-* For an error in a *past* semester's homework, labs, exams, or solutions, please post here, but again with *the complete URL* of the work in question.
+### 1. 前端模块 (Frontend)
 
-Please also feel free to submit feature requests and other feedback.
+#### 1.1 用户管理模块
+- **用户注册/登录**：身份验证与授权
+- **个人资料管理**：基本信息、病史记录
+- **训练记录**：历史训练数据统计
 
-While you're here, please feel free to download a complete copy of the most recent revision of the entire book or any of the individual chapters.  (The individual chapters are extracted from the book pdf file to keep page numbers consistent; unfortunately, hyperlinks don’t work.)
+#### 1.2 症状评估模块
+- **症状录入界面**：疼痛部位、疼痛程度、症状描述
+- **体征记录**：功能活动度、肌力测试结果
+- **影像学资料上传**：X光、CT、MRI报告
+- **诊断信息录入**：医生诊断结果输入
 
-A black and white electronic version of the entire manuscript is also available, which should more closely reflect the appearance of the printed volume.  I won’t update that quite as often.
+#### 1.3 康复方案模块
+- **智能推荐系统**：基于症状的个性化方案
+- **运动处方展示**：详细的训练计划
+- **多媒体指导**：图文说明、视频演示
+- **进度跟踪**：训练完成情况记录
 
----
-### Publication History
+#### 1.4 训练执行模块
+- **训练计时器**：动作计时与提醒
+- **动作指导**：实时姿态纠正提示
+- **训练反馈**：疼痛变化、舒适度评价
 
-The most up-to-date version of the book and individual chapters is in the top-level directory.  Archival snapshots of official releases (“editions” or “printings”) are in corresponding subdirectories.  See the [Errata](ERRATA.md) for a list of updates since the most recent official release.
+### 2. 后端模块 (Backend)
 
-- **0th edition** (prepublication draft) — December 29, 2018
-- **&frac12;th edition** (prepublication draft) — April 9, 2019
-- **1st paperback edition** — June 13, 2019 — Amazon links:
-	[US](https://www.amazon.com/dp/1792644833),
-	[UK](https://www.amazon.co.uk/dp/1792644833),
-	[DE](https://www.amazon.de/dp/1792644833),
-	[ES](https://www.amazon.es/dp/1792644833),
-	[FR](https://www.amazon.fr/dp/1792644833),
-	[IT](https://www.amazon.it/dp/1792644833),
-	[JP](https://www.amazon.co.jp/dp/1792644833)
+#### 2.1 用户服务 (User Service)
+- 用户认证与授权管理
+- 个人信息CRUD操作
+- 会话管理
 
----
-### Additional Materials
+#### 2.2 症状分析服务 (Symptom Analysis Service)
+- 症状数据解析与标准化
+- 智能诊断匹配算法
+- 康复指南查询引擎
 
-The book contains only a small subset of my course materials; you can find hundreds more pages of lecture notes, lab handouts, and past homeworks and exams at  http://jeffe.cs.illinois.edu/teaching/algorithms, or at the mnemonic shortcut http://algorithms.wtf.  You can see the material in context at the web sites for my most recent offerings of [CS 374](https://courses.engr.illinois.edu/cs374/sp2018/A) and [CS 473](https://courses.engr.illinois.edu/cs473/sp2017) at Illinois.
+#### 2.3 康复方案服务 (Rehabilitation Service)
+- 运动处方生成算法
+- 个性化训练计划制定
+- 方案优化与调整
 
-At some future date, I am likely to incorporate more (but definitely not all) of these lecture notes into a future edition.  (I haven't decided whether I'm going to call it a "director's cut" or an "extended dance remix".)  One step at a time.
+#### 2.4 多媒体服务 (Media Service)
+- 图片/视频存储管理
+- 媒体文件压缩与优化
+- CDN分发服务
 
----
-### Copyright
+#### 2.5 数据分析服务 (Analytics Service)
+- 训练效果统计分析
+- 用户行为数据挖掘
+- 方案效果评估
 
-Copyright 2019 Jeff Erickson
+### 3. 数据层 (Data Layer)
 
-Everything _on this site_ is available under a Creative Commons Attribution 4.0 International License.
-For license details, see http://creativecommons.org/licenses/by/4.0/.
+#### 3.1 核心数据表
+- **用户表 (users)**：用户基本信息
+- **症状记录表 (symptoms)**：症状与体征数据
+- **诊断表 (diagnoses)**：诊断信息
+- **康复方案表 (rehabilitation_plans)**：训练方案模板
+- **运动库表 (exercises)**：运动动作数据库
+- **训练记录表 (training_records)**：用户训练历史
+- **多媒体资源表 (media_resources)**：图片视频资源
+
+#### 3.2 知识库
+- **疾病指南库**：国内外康复指南数据
+- **专家共识库**：权威专家建议
+- **循证医学库**：研究证据与文献
+
+## 技术选型建议
+
+### 前端技术栈
+- **框架**: React 18 + TypeScript
+- **状态管理**: Redux Toolkit
+- **UI组件库**: Ant Design Mobile
+- **样式**: Tailwind CSS + Styled Components
+- **路由**: React Router v6
+- **HTTP客户端**: Axios
+- **多媒体**: React Player (视频播放)
+- **图表**: Chart.js
+- **移动端适配**: PWA + Responsive Design
+
+### 后端技术栈
+- **运行时**: Node.js 18+
+- **框架**: Express.js + TypeScript
+- **数据库**: PostgreSQL (主数据) + Redis (缓存)
+- **ORM**: Prisma
+- **认证**: JWT + bcrypt
+- **文件存储**: MinIO (本地) / AWS S3 (云端)
+- **API文档**: Swagger/OpenAPI
+- **日志**: Winston
+- **监控**: PM2 + 健康检查
+
+### 开发工具
+- **包管理**: pnpm
+- **代码规范**: ESLint + Prettier
+- **Git钩子**: Husky + lint-staged
+- **容器化**: Docker + Docker Compose
+- **CI/CD**: GitHub Actions
+
+### 部署架构
+- **应用服务**: Docker容器
+- **数据库**: PostgreSQL集群
+- **缓存**: Redis集群
+- **负载均衡**: Nginx
+- **CDN**: 阿里云OSS/腾讯云COS
+- **监控**: Prometheus + Grafana
+
+## 核心特性
+
+1. **智能诊断匹配**: 基于症状自动匹配最适合的康复方案
+2. **个性化推荐**: 考虑用户年龄、性别、病情严重程度等因素
+3. **循证医学**: 基于权威指南和最新研究证据
+4. **多媒体指导**: 高质量的动作演示视频和图解
+5. **进度跟踪**: 详细的训练数据记录与分析
+6. **离线支持**: PWA技术实现离线访问
+7. **数据安全**: 医疗数据加密存储与传输
+
+## 项目结构
+
+```
+rehabilitation-app/
+├── frontend/          # React前端应用
+├── backend/           # Node.js后端API
+├── database/          # 数据库迁移文件
+├── docs/             # 项目文档
+├── docker/           # Docker配置
+└── shared/           # 共享类型定义
+```
