@@ -1,51 +1,153 @@
-## _Algorithms_ by [Jeff Erickson](http://jeffe.cs.illinois.edu)
+# 手机对讲机应用
 
-### **1st paperback edition** — June 13, 2019 — Now available from [Amazon](https://www.amazon.com/dp/1792644833)
+一个功能完整的安卓对讲机应用，支持蓝牙和网络连接，让多个手机可以像传统对讲机一样进行语音通信。
 
-This is a bug-reporting site for my _Algorithms_ textbook and other related course materials.  Thanks for visiting!
+## 功能特性
 
-**Thanks to everyone who reported bugs in the 0th and &frac12;th editions!**
+### 🎤 对讲机功能
+- **按住说话**：按住对讲按钮进行录音，松开后自动发送
+- **实时播放**：接收到的音频立即播放
+- **语音清晰**：优化的音频编码确保通话质量
 
-**To report an error, please [post an issue](https://github.com/jeffgerickson/algorithms/issues).**  
-* Before submitting, please check that your error hasn't already been fixed in the most recent revision.
-* For an error in the book, please include the chapter, section, and page numbers.
-* For an error in the non-book lecture notes, please include the title and *the complete URL* of the note in question.  (There are _lots_ of old revisions floating around the web, with inconsistent titling and numbering, so just the title or the file name may not be enough.)
-* For an error in **this** semester's homework, labs, exams, or solutions, please post on the course's Piazza site for extra credit, **not** here.
-* For an error in a *past* semester's homework, labs, exams, or solutions, please post here, but again with *the complete URL* of the work in question.
+### 🔗 连接方式
+- **蓝牙连接**：支持蓝牙设备发现和连接
+- **网络连接**：支持WiFi和移动数据网络
+- **自动发现**：自动发现附近的对讲机设备
 
-Please also feel free to submit feature requests and other feedback.
+### 📱 用户界面
+- **现代化设计**：Material Design风格的界面
+- **直观操作**：简单易用的按钮布局
+- **状态显示**：实时显示连接状态和设备信息
 
-While you're here, please feel free to download a complete copy of the most recent revision of the entire book or any of the individual chapters.  (The individual chapters are extracted from the book pdf file to keep page numbers consistent; unfortunately, hyperlinks don’t work.)
+## 技术架构
 
-A black and white electronic version of the entire manuscript is also available, which should more closely reflect the appearance of the printed volume.  I won’t update that quite as often.
+### 核心组件
+- **MainActivity**：主界面和用户交互
+- **BluetoothService**：蓝牙连接和音频传输
+- **NetworkService**：网络连接和音频传输
+- **DeviceAdapter**：设备列表管理
+
+### 音频处理
+- **MediaRecorder**：音频录制
+- **MediaPlayer**：音频播放
+- **音频压缩**：优化传输效率
+
+### 网络通信
+- **UDP广播**：设备发现和音频传输
+- **HTTP服务**：音频文件传输
+- **多播通信**：一对多音频广播
+
+## 安装和使用
+
+### 系统要求
+- Android 6.0 (API 23) 或更高版本
+- 支持蓝牙的设备
+- 网络连接（WiFi或移动数据）
+
+### 权限要求
+- 蓝牙权限：设备发现和连接
+- 录音权限：音频录制
+- 网络权限：网络通信
+- 位置权限：蓝牙设备发现
+
+### 使用步骤
+1. **安装应用**：下载并安装APK文件
+2. **授予权限**：允许应用访问蓝牙、录音和网络
+3. **选择连接方式**：
+   - 点击"连接蓝牙"进行蓝牙连接
+   - 点击"连接网络"进行网络连接
+4. **开始对讲**：
+   - 按住红色按钮开始录音
+   - 松开按钮停止录音并发送
+   - 接收到的音频会自动播放
+
+## 开发说明
+
+### 项目结构
+```
+app/
+├── src/main/
+│   ├── java/com/walkietalkie/app/
+│   │   ├── MainActivity.kt          # 主界面
+│   │   ├── service/
+│   │   │   ├── BluetoothService.kt  # 蓝牙服务
+│   │   │   └── NetworkService.kt    # 网络服务
+│   │   └── adapter/
+│   │       └── DeviceAdapter.kt     # 设备适配器
+│   └── res/
+│       ├── layout/                  # 布局文件
+│       ├── drawable/                # 图标和背景
+│       ├── values/                  # 资源文件
+│       └── ...
+```
+
+### 关键技术
+- **Kotlin**：主要开发语言
+- **Android SDK**：原生安卓开发
+- **OkHttp**：网络请求库
+- **Material Design**：UI设计规范
+
+### 构建说明
+1. 确保已安装Android Studio
+2. 克隆项目到本地
+3. 在Android Studio中打开项目
+4. 同步Gradle依赖
+5. 构建并运行应用
+
+## 注意事项
+
+### 蓝牙连接
+- 确保设备蓝牙已开启
+- 首次连接需要配对设备
+- 蓝牙连接范围有限（约10米）
+
+### 网络连接
+- 需要设备在同一网络环境
+- 防火墙可能阻止网络通信
+- 移动数据可能产生流量费用
+
+### 音频质量
+- 录音质量取决于设备麦克风
+- 网络延迟可能影响实时性
+- 建议在安静环境使用
+
+## 故障排除
+
+### 常见问题
+1. **无法连接蓝牙**
+   - 检查蓝牙是否开启
+   - 确认设备已配对
+   - 重启蓝牙服务
+
+2. **网络连接失败**
+   - 检查网络连接状态
+   - 确认防火墙设置
+   - 尝试切换网络
+
+3. **音频无法播放**
+   - 检查设备音量
+   - 确认音频权限已授予
+   - 重启应用
+
+### 性能优化
+- 关闭不必要的后台应用
+- 确保设备有足够存储空间
+- 定期清理应用缓存
+
+## 许可证
+
+本项目采用MIT许可证，详见LICENSE文件。
+
+## 贡献
+
+欢迎提交Issue和Pull Request来改进这个项目。
+
+## 联系方式
+
+如有问题或建议，请通过以下方式联系：
+- 提交GitHub Issue
+- 发送邮件至项目维护者
 
 ---
-### Publication History
 
-The most up-to-date version of the book and individual chapters is in the top-level directory.  Archival snapshots of official releases (“editions” or “printings”) are in corresponding subdirectories.  See the [Errata](ERRATA.md) for a list of updates since the most recent official release.
-
-- **0th edition** (prepublication draft) — December 29, 2018
-- **&frac12;th edition** (prepublication draft) — April 9, 2019
-- **1st paperback edition** — June 13, 2019 — Amazon links:
-	[US](https://www.amazon.com/dp/1792644833),
-	[UK](https://www.amazon.co.uk/dp/1792644833),
-	[DE](https://www.amazon.de/dp/1792644833),
-	[ES](https://www.amazon.es/dp/1792644833),
-	[FR](https://www.amazon.fr/dp/1792644833),
-	[IT](https://www.amazon.it/dp/1792644833),
-	[JP](https://www.amazon.co.jp/dp/1792644833)
-
----
-### Additional Materials
-
-The book contains only a small subset of my course materials; you can find hundreds more pages of lecture notes, lab handouts, and past homeworks and exams at  http://jeffe.cs.illinois.edu/teaching/algorithms, or at the mnemonic shortcut http://algorithms.wtf.  You can see the material in context at the web sites for my most recent offerings of [CS 374](https://courses.engr.illinois.edu/cs374/sp2018/A) and [CS 473](https://courses.engr.illinois.edu/cs473/sp2017) at Illinois.
-
-At some future date, I am likely to incorporate more (but definitely not all) of these lecture notes into a future edition.  (I haven't decided whether I'm going to call it a "director's cut" or an "extended dance remix".)  One step at a time.
-
----
-### Copyright
-
-Copyright 2019 Jeff Erickson
-
-Everything _on this site_ is available under a Creative Commons Attribution 4.0 International License.
-For license details, see http://creativecommons.org/licenses/by/4.0/.
+**注意**：此应用仅用于学习和演示目的，请遵守当地法律法规使用。
