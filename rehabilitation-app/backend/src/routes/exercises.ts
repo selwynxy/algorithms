@@ -93,16 +93,15 @@ router.get('/', async (req, res, next) => {
 
     if (keyword) {
       where.OR = [
-        { name: { contains: keyword as string, mode: 'insensitive' } },
-        { description: { contains: keyword as string, mode: 'insensitive' } },
-        { targetMuscles: { has: keyword as string } }
+        { name: { contains: keyword as string } },
+        { description: { contains: keyword as string } }
       ];
     }
 
     // 获取总数
     const total = await prisma.exercise.count({ where });
 
-    // 获取数据
+    // 获取数据，并解析JSON字段
     const exercises = await prisma.exercise.findMany({
       where,
       skip,
@@ -110,9 +109,20 @@ router.get('/', async (req, res, next) => {
       orderBy: { createdAt: 'desc' }
     });
 
+    // 解析JSON字段
+    const formattedExercises = exercises.map(exercise => ({
+      ...exercise,
+      targetMuscles: JSON.parse(exercise.targetMuscles),
+      instructions: JSON.parse(exercise.instructions),
+      imageUrls: JSON.parse(exercise.imageUrls),
+      precautions: JSON.parse(exercise.precautions),
+      contraindications: JSON.parse(exercise.contraindications),
+      equipment: JSON.parse(exercise.equipment)
+    }));
+
     res.json({
       success: true,
-      data: exercises,
+      data: formattedExercises,
       pagination: {
         page: pageNum,
         limit: limitNum,
@@ -157,9 +167,20 @@ router.get('/:id', async (req, res, next) => {
       throw createError('运动不存在', 404);
     }
 
+    // 解析JSON字段
+    const formattedExercise = {
+      ...exercise,
+      targetMuscles: JSON.parse(exercise.targetMuscles),
+      instructions: JSON.parse(exercise.instructions),
+      imageUrls: JSON.parse(exercise.imageUrls),
+      precautions: JSON.parse(exercise.precautions),
+      contraindications: JSON.parse(exercise.contraindications),
+      equipment: JSON.parse(exercise.equipment)
+    };
+
     res.json({
       success: true,
-      data: exercise,
+      data: formattedExercise,
       timestamp: new Date().toISOString()
     });
 
@@ -213,12 +234,12 @@ router.post('/search/by-diagnosis', async (req, res, next) => {
       const lumbarExercises = await prisma.exercise.findMany({
         where: {
           OR: [
-            { targetMuscles: { hasSome: ['竖脊肌', '核心肌群', '臀大肌', '腰方肌'] } },
             { name: { contains: '桥式' } },
             { name: { contains: '猫式' } },
             { name: { contains: '膝胸' } },
             { name: { contains: '死虫' } },
-            { name: { contains: '鸟狗' } }
+            { name: { contains: '鸟狗' } },
+            { name: { contains: '平板' } }
           ],
           difficulty: severity === 'SEVERE' ? 'BEGINNER' : 
                      severity === 'MILD' ? { in: ['BEGINNER', 'INTERMEDIATE'] } : 
@@ -234,7 +255,6 @@ router.post('/search/by-diagnosis', async (req, res, next) => {
       const cervicalExercises = await prisma.exercise.findMany({
         where: {
           OR: [
-            { targetMuscles: { hasSome: ['胸锁乳突肌', '斜角肌', '上斜方肌', '深层颈屈肌'] } },
             { name: { contains: '颈部' } },
             { name: { contains: '肩胛骨' } }
           ],
@@ -256,10 +276,21 @@ router.post('/search/by-diagnosis', async (req, res, next) => {
       });
     }
 
+    // 解析JSON字段
+    const formattedExercises = recommendedExercises.map(exercise => ({
+      ...exercise,
+      targetMuscles: JSON.parse(exercise.targetMuscles),
+      instructions: JSON.parse(exercise.instructions),
+      imageUrls: JSON.parse(exercise.imageUrls),
+      precautions: JSON.parse(exercise.precautions),
+      contraindications: JSON.parse(exercise.contraindications),
+      equipment: JSON.parse(exercise.equipment)
+    }));
+
     res.json({
       success: true,
-      data: recommendedExercises,
-      message: `为"${diagnosis}"推荐了 ${recommendedExercises.length} 个运动`,
+      data: formattedExercises,
+      message: `为"${diagnosis}"推荐了 ${formattedExercises.length} 个运动`,
       timestamp: new Date().toISOString()
     });
 

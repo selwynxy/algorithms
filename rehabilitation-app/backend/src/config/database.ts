@@ -1,37 +1,52 @@
 import { PrismaClient } from '@prisma/client';
 import { createClient } from 'redis';
+import { config } from './env';
+import { logger } from '../utils/logger';
 
-// PostgreSQL数据库连接
+// Prisma客户端
 export const prisma = new PrismaClient({
   log: ['query', 'info', 'warn', 'error'],
 });
 
-// Redis缓存连接
+// Redis客户端
 export const redis = createClient({
-  url: process.env.REDIS_URL || 'redis://localhost:6379',
+  url: config.redisUrl,
 });
 
-// 数据库连接初始化
-export const connectDatabase = async () => {
+// 连接数据库
+export async function connectDatabase() {
   try {
+    // 连接PostgreSQL/SQLite
     await prisma.$connect();
-    console.log('✅ PostgreSQL数据库连接成功');
+    logger.info('✅ 数据库连接成功');
     
-    await redis.connect();
-    console.log('✅ Redis缓存连接成功');
+    // 尝试连接Redis，但不阻塞应用启动
+    try {
+      await redis.connect();
+      logger.info('✅ Redis连接成功');
+    } catch (redisError) {
+      logger.warn('⚠️ Redis连接失败，应用将在没有缓存的情况下运行:', redisError);
+      // 不抛出错误，继续运行
+    }
+    
   } catch (error) {
-    console.error('❌ 数据库连接失败:', error);
-    process.exit(1);
+    logger.error('❌ 数据库连接失败:', error);
+    throw error;
   }
-};
+}
 
-// 优雅关闭数据库连接
-export const disconnectDatabase = async () => {
+// 断开数据库连接
+export async function disconnectDatabase() {
   try {
     await prisma.$disconnect();
-    await redis.disconnect();
-    console.log('✅ 数据库连接已关闭');
+    logger.info('✅ 数据库连接已断开');
+    
+    // 如果Redis已连接，则断开
+    if (redis.isOpen) {
+      await redis.disconnect();
+      logger.info('✅ Redis连接已断开');
+    }
   } catch (error) {
-    console.error('❌ 数据库关闭失败:', error);
+    logger.error('❌ 断开数据库连接时出错:', error);
   }
-};
+}
