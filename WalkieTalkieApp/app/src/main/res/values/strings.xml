@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">手机对讲机</string>
+    
+    <!-- 主界面 -->
+    <string name="connection_status">连接状态</string>
+    <string name="bluetooth_connection">蓝牙连接</string>
+    <string name="network_connection">网络连接</string>
+    <string name="discovered_devices">发现的设备</string>
+    <string name="push_to_talk">按住通话</string>
+    <string name="disconnect_all">断开所有连接</string>
+    
+    <!-- 按钮文本 -->
+    <string name="scan_bluetooth">扫描蓝牙设备</string>
+    <string name="create_network_room">创建网络房间</string>
+    <string name="join_room">加入房间</string>
+    <string name="server_ip_hint">输入服务器IP地址</string>
+    
+    <!-- 状态文本 -->
+    <string name="status_disconnected">未连接</string>
+    <string name="status_connecting">连接中...</string>
+    <string name="status_connected">已连接</string>
+    <string name="status_error">连接错误</string>
+    
+    <!-- 设备类型 -->
+    <string name="device_bluetooth">蓝牙设备</string>
+    <string name="device_network">网络设备</string>
+    <string name="device_unknown">未知设备</string>
+    
+    <!-- 权限相关 -->
+    <string name="permission_bluetooth_required">需要蓝牙权限才能使用对讲功能</string>
+    <string name="permission_audio_required">需要麦克风权限才能使用对讲功能</string>
+    <string name="permission_location_required">需要位置权限才能扫描蓝牙设备</string>
+    <string name="bluetooth_enable_required">需要启用蓝牙才能使用对讲功能</string>
+    
+    <!-- 消息提示 -->
+    <string name="walkie_talkie_ready">对讲机已就绪</string>
+    <string name="no_active_connection">没有可用的连接</string>
+    <string name="connected_to_device">已连接到 %s</string>
+    <string name="device_disconnected">%s 已断开连接</string>
+    <string name="scanning_devices">正在扫描蓝牙设备...</string>
+    <string name="starting_server">正在启动网络服务器...</string>
+    <string name="connecting_to_server">正在连接到服务器...</string>
+    <string name="all_connections_closed">已断开所有连接</string>
+    <string name="talking">正在通话...</string>
+    
+    <!-- 错误消息 -->
+    <string name="initialization_failed">初始化失败: %s</string>
+    <string name="please_enter_server_ip">请输入服务器IP地址</string>
+    <string name="all_permissions_required">需要所有权限才能正常使用对讲功能</string>
+</resources>
