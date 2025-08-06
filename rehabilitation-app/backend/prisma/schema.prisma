@@ -1,0 +1,281 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+// 用户表
+model User {
+  id        String   @id @default(cuid())
+  username  String   @unique
+  email     String   @unique
+  password  String
+  phone     String?
+  avatar    String?
+  gender    String   // 'MALE' | 'FEMALE' | 'OTHER'
+  birthDate DateTime
+  height    Int?     // cm
+  weight    Int?     // kg
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // 关联关系
+  profile          UserProfile?
+  symptoms         Symptom[]
+  physicalExams    PhysicalExam[]
+  imagingStudies   ImagingStudy[]
+  diagnoses        Diagnosis[]
+  rehabilitationPlans RehabilitationPlan[]
+  trainingSessions TrainingSession[]
+
+  @@map("users")
+}
+
+// 用户档案表
+model UserProfile {
+  id                String   @id @default(cuid())
+  userId            String   @unique
+  medicalHistory    String   // JSON string for SQLite
+  allergies         String   // JSON string for SQLite
+  currentMedications String  // JSON string for SQLite
+  emergencyContactName        String?
+  emergencyContactPhone       String?
+  emergencyContactRelationship String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  // 关联关系
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("user_profiles")
+}
+
+// 症状记录表
+model Symptom {
+  id          String    @id @default(cuid())
+  userId      String
+  bodyPart    String    // 身体部位
+  painLevel   Int       // 1-10疼痛等级
+  painType    String    // 疼痛类型
+  duration    String    // 如 "2周", "3个月"
+  triggers    String    // JSON string for SQLite
+  description String?
+  recordedAt  DateTime  @default(now())
+
+  // 关联关系
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("symptoms")
+}
+
+// 体征检查表
+model PhysicalExam {
+  id          String   @id @default(cuid())
+  userId      String
+  examType    String   // 检查类型
+  result      String
+  normalRange String?
+  examDate    DateTime
+  examiner    String?
+  createdAt   DateTime @default(now())
+
+  // 关联关系
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("physical_exams")
+}
+
+// 影像学检查表
+model ImagingStudy {
+  id         String   @id @default(cuid())
+  userId     String
+  studyType  String   // 检查类型
+  bodyPart   String   // 身体部位
+  findings   String
+  conclusion String
+  studyDate  DateTime
+  reportUrl  String?
+  imageUrls  String   // JSON string for SQLite
+  createdAt  DateTime @default(now())
+
+  // 关联关系
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("imaging_studies")
+}
+
+// 诊断表
+model Diagnosis {
+  id                  String   @id @default(cuid())
+  userId              String
+  primaryDiagnosis    String
+  secondaryDiagnoses  String   // JSON string for SQLite
+  icdCode             String?
+  severity            String   // 严重程度
+  diagnosisDate       DateTime
+  physician           String?
+  notes               String?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  // 关联关系
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("diagnoses")
+}
+
+// 运动库表
+model Exercise {
+  id                  String   @id @default(cuid())
+  name                String
+  description         String
+  category            String   // 运动类别
+  targetMuscles       String   // JSON string for SQLite
+  instructions        String   // JSON string for SQLite
+  imageUrls           String   // JSON string for SQLite
+  videoUrl            String?
+  duration            Int?     // 秒
+  repetitions         Int?
+  sets                Int?
+  difficulty          String   // 难度等级
+  precautions         String   // JSON string for SQLite
+  contraindications   String   // JSON string for SQLite
+  equipment           String   // JSON string for SQLite
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  // 关联关系
+  phaseExercises PhaseExercise[]
+
+  @@map("exercises")
+}
+
+// 康复方案表
+model RehabilitationPlan {
+  id               String   @id @default(cuid())
+  userId           String
+  title            String
+  description      String
+  targetConditions String   // JSON string for SQLite
+  totalDuration    Int      // 天数
+  frequency        String   // 如 "每日2次", "每周3次"
+  createdBy        String   // 医生或系统
+  isActive         Boolean  @default(true)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  // 关联关系
+  user             User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  phases           RehabPhase[]
+  trainingSessions TrainingSession[]
+
+  @@map("rehabilitation_plans")
+}
+
+// 康复阶段表
+model RehabPhase {
+  id          String   @id @default(cuid())
+  planId      String
+  name        String
+  description String
+  phaseNumber Int
+  duration    Int      // 天数
+  goals       String   // JSON string for SQLite
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // 关联关系
+  plan             RehabilitationPlan @relation(fields: [planId], references: [id], onDelete: Cascade)
+  exercises        PhaseExercise[]
+  trainingSessions TrainingSession[]
+
+  @@map("rehab_phases")
+}
+
+// 阶段运动表
+model PhaseExercise {
+  id                  String   @id @default(cuid())
+  phaseId             String
+  exerciseId          String
+  customInstructions  String?
+  repetitions         Int?
+  sets                Int?
+  duration            Int?
+  restBetweenSets     Int?
+  progressionData     String?  // JSON string for SQLite
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  // 关联关系
+  phase    RehabPhase @relation(fields: [phaseId], references: [id], onDelete: Cascade)
+  exercise Exercise   @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
+
+  @@map("phase_exercises")
+}
+
+// 训练记录表
+model TrainingSession {
+  id                String               @id @default(cuid())
+  userId            String
+  planId            String
+  phaseId           String
+  startTime         DateTime
+  endTime           DateTime?
+  sessionNotes      String?
+  painLevelBefore   Int?                 // 1-10
+  painLevelAfter    Int?                 // 1-10
+  overallRating     Int?                 // 1-5星
+  createdAt         DateTime             @default(now())
+
+  // 关联关系
+  user               User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  plan               RehabilitationPlan   @relation(fields: [planId], references: [id], onDelete: Cascade)
+  phase              RehabPhase           @relation(fields: [phaseId], references: [id], onDelete: Cascade)
+  completedExercises CompletedExercise[]
+
+  @@map("training_sessions")
+}
+
+// 完成的运动记录表
+model CompletedExercise {
+  id                    String          @id @default(cuid())
+  sessionId             String
+  exerciseId            String
+  actualRepetitions     Int?
+  actualSets            Int?
+  actualDuration        Int?
+  difficultyRating      Int?            // 1-5
+  painDuringExercise    Int?            // 1-10
+  notes                 String?
+  skipped               Boolean         @default(false)
+  skipReason            String?
+  createdAt             DateTime        @default(now())
+
+  // 关联关系
+  session TrainingSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@map("completed_exercises")
+}
+
+// 多媒体资源表
+model MediaResource {
+  id           String   @id @default(cuid())
+  type         String   // 媒体类型
+  title        String
+  description  String?
+  url          String
+  thumbnailUrl String?
+  duration     Int?     // 对于视频，单位为秒
+  fileSize     Int?     // 字节
+  format       String?
+  tags         String   // JSON string for SQLite
+  uploadedAt   DateTime @default(now())
+
+  @@map("media_resources")
+}

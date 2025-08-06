@@ -1,0 +1,17 @@
+{"level":"info","message":"✅ 数据库连接成功","service":"rehabilitation-api","timestamp":"2025-08-05 10:40:23"}
+{"code":"ECONNREFUSED","level":"warn","message":"⚠️ Redis连接失败，应用将在没有缓存的情况下运行:","service":"rehabilitation-api","stack":"AggregateError\n    at internalConnectMultiple (node:net:1139:18)\n    at afterConnectMultiple (node:net:1714:7)","timestamp":"2025-08-05 10:40:23"}
+{"level":"info","message":"🚀 服务器运行在端口 3001","service":"rehabilitation-api","timestamp":"2025-08-05 10:40:23"}
+{"level":"info","message":"📚 API文档: http://localhost:3001/api-docs","service":"rehabilitation-api","timestamp":"2025-08-05 10:40:23"}
+{"level":"info","message":"🏥 健康检查: http://localhost:3001/health","service":"rehabilitation-api","timestamp":"2025-08-05 10:40:23"}
+{"level":"info","message":"收到SIGTERM信号，开始优雅关闭...","service":"rehabilitation-api","timestamp":"2025-08-05 10:40:31"}
+{"level":"info","message":"✅ 数据库连接已断开","service":"rehabilitation-api","timestamp":"2025-08-05 10:40:31"}
+{"level":"info","message":"✅ 数据库连接成功","service":"rehabilitation-api","timestamp":"2025-08-05 10:40:39"}
+{"code":"ECONNREFUSED","level":"warn","message":"⚠️ Redis连接失败，应用将在没有缓存的情况下运行:","service":"rehabilitation-api","stack":"AggregateError\n    at internalConnectMultiple (node:net:1139:18)\n    at afterConnectMultiple (node:net:1714:7)","timestamp":"2025-08-05 10:40:39"}
+{"level":"info","message":"🚀 服务器运行在端口 3001","service":"rehabilitation-api","timestamp":"2025-08-05 10:40:39"}
+{"level":"info","message":"📚 API文档: http://localhost:3001/api-docs","service":"rehabilitation-api","timestamp":"2025-08-05 10:40:39"}
+{"level":"info","message":"🏥 健康检查: http://localhost:3001/health","service":"rehabilitation-api","timestamp":"2025-08-05 10:40:39"}
+{"level":"info","message":"::1 - - [05/Aug/2025:10:40:45 +0000] \"GET /api/exercises HTTP/1.1\" 200 10530 \"-\" \"curl/8.12.1\"","service":"rehabilitation-api","timestamp":"2025-08-05 10:40:45"}
+{"level":"info","message":"::1 - - [05/Aug/2025:10:40:47 +0000] \"GET /api/exercises HTTP/1.1\" 200 10530 \"-\" \"curl/8.12.1\"","service":"rehabilitation-api","timestamp":"2025-08-05 10:40:47"}
+{"level":"info","message":"::1 - - [05/Aug/2025:10:40:54 +0000] \"POST /api/exercises/search/by-diagnosis HTTP/1.1\" 200 2300 \"-\" \"curl/8.12.1\"","service":"rehabilitation-api","timestamp":"2025-08-05 10:40:54"}
+{"level":"info","message":"::1 - - [05/Aug/2025:10:41:00 +0000] \"POST /api/exercises/search/by-diagnosis HTTP/1.1\" 200 4165 \"-\" \"curl/8.12.1\"","service":"rehabilitation-api","timestamp":"2025-08-05 10:41:00"}
+{"level":"info","message":"::1 - - [05/Aug/2025:10:41:06 +0000] \"GET /health HTTP/1.1\" 200 72 \"-\" \"curl/8.12.1\"","service":"rehabilitation-api","timestamp":"2025-08-05 10:41:06"}
